@@ -16,6 +16,8 @@ export default defineConfig({
       crawlLinks: true,
       concurrency: 4,
       failOnError: true,
+      // Static files such as the resume are copied from public/, not prerendered
+      filter: ({ path }: { path: string }) => !path.endsWith(".pdf"),
     },
   },
 });

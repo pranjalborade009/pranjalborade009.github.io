@@ -7,9 +7,9 @@ export function DataSkills() {
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 sm:px-8 md:py-32">
       <SectionHeading
         number="05"
-        label="Data & skills"
-        title="The analytical half."
-        lead="Alongside frontend work I'm building a data practice — the workflow below is how I approach a dataset."
+        label="Skills"
+        title="Technical Skills & Expertise"
+        lead="A growing collection of technical skills, tools and concepts developed through academic learning, practical projects and hands-on experience."
       />
 
       <Reveal>

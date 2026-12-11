@@ -12,7 +12,7 @@ export function Work() {
           number="04"
           label="Selected work"
           title="Things I've built."
-          lead="Three projects, each with a case study covering the problem, the approach and what I took away from it."
+          lead="Selected projects, with case studies covering what each one is and how it was built."
         />
 
         <div className="grid gap-10 md:grid-cols-2">
@@ -28,7 +28,7 @@ export function Work() {
                     <span className="font-mono-meta text-[0.62rem] text-primary">
                       {project.index} / {project.type}
                     </span>
-                    <span className="font-mono-meta text-[0.58rem] text-muted-foreground">{project.date}</span>
+                    {project.date ? <span className="font-mono-meta text-[0.58rem] text-muted-foreground">{project.date}</span> : null}
                   </div>
                   <h3 className="font-display mt-4 text-3xl leading-tight text-foreground">
                     {project.title}

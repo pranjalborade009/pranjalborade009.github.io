@@ -21,7 +21,7 @@ export function Journey() {
                 className="absolute -left-[calc(2rem+4.5px)] top-2 h-2 w-2 rounded-full bg-border transition-colors duration-500 group-hover:bg-primary md:-left-[calc(3rem+4.5px)]"
               />
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="font-mono-meta text-[0.62rem] text-primary">{m.year}</span>
+                {m.year ? <span className="font-mono-meta text-[0.62rem] text-primary">{m.year}</span> : null}
                 <span className="font-mono-meta text-[0.58rem] text-muted-foreground">{m.category}</span>
               </div>
               <h3 className="font-display mt-2 text-xl text-foreground sm:text-2xl">{m.title}</h3>

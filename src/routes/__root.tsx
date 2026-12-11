@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "MCA student working across frontend development and data analytics. Projects, experience, certifications and resume.",
+          "MCA student with experience in software development, web technologies and data analytics. Projects, experience, certifications and resume.",
       },
       { name: "author", content: "Pranjal Vishal Borade" },
       { property: "og:site_name", content: "Pranjal Vishal Borade" },

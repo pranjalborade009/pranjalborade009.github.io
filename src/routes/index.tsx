@@ -11,15 +11,15 @@ import { Achievements } from "@/components/site/Achievements";
 import { Contact, SiteFooter } from "@/components/site/Contact";
 
 const description =
-  "Portfolio of Pranjal Vishal Borade — MCA student in Nashik working across frontend development with React and data analytics with Python, SQL and Power BI.";
+  "Portfolio of Pranjal Vishal Borade — MCA student in Nashik with projects and experience across information technology.";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Pranjal Vishal Borade | Frontend & Data Portfolio" },
+      { title: "Pranjal Vishal Borade | Portfolio" },
       { name: "description", content: description },
-      { property: "og:title", content: "Pranjal Vishal Borade | Frontend & Data Portfolio" },
+      { property: "og:title", content: "Pranjal Vishal Borade | Portfolio" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Pranjal Vishal Borade",
-          jobTitle: "MCA Student · Frontend & Data",
+          jobTitle: "MCA Student",
           address: { "@type": "PostalAddress", addressLocality: "Nashik", addressCountry: "IN" },
           email: "mailto:pranjalborade009@gmail.com",
           sameAs: [

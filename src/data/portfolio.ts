@@ -1,4 +1,4 @@
-export const resumeUrl: string | null = null;
+export const resumeUrl: string | null = "/Pranjal_Borade.pdf";
 
 export const profile = {
   first: "Pranjal",
@@ -7,7 +7,7 @@ export const profile = {
   location: "Nashik, Maharashtra, India",
   tagline: "Building practical digital experiences with code, data and a designer's eye.",
   intro:
-    "MCA student working across frontend development and data analytics — turning ideas into interfaces, and data into something readable.",
+    "MCA student with hands-on experience in software development, web technologies and data analytics, passionate about learning new technologies and building practical, user-focused solutions.",
   meta: ["MCA", "Frontend", "Data", "Technology"],
   email: "pranjalborade009@gmail.com",
   phone: "+91 94051 76254",
@@ -21,7 +21,7 @@ export const profile = {
 
 export const aboutParagraphs = [
   "I'm Pranjal, an MCA student at K. K. Wagh Institute of Engineering Education & Research in Nashik, with a BCA background from Savitribai Phule Pune University.",
-  "My work sits between two interests that keep overlapping: building clean, responsive interfaces with React and JavaScript, and making sense of information with Python, SQL, Excel and Power BI.",
+  "My work spans interests that keep overlapping, including building clean, responsive interfaces with React and JavaScript, and making sense of information with Python, SQL, Excel and Power BI.",
   "Alongside coursework I've taken on freelance client work since 2023, written educational content, and built projects like PromptShield and Assam Tea. I learn by building something small, breaking it, and fixing it properly.",
 ];
 
@@ -33,7 +33,7 @@ export const aboutPillars = [
 ];
 
 export type Milestone = {
-  year: string;
+  year?: string;
   category: "Education" | "Experience" | "Project" | "Hackathon" | "Achievement";
   title: string;
   org?: string;
@@ -106,10 +106,22 @@ export const milestones: Milestone[] = [
     detail: "Led a 4-member team as Team Lead & Frontend Developer; the project reached the finals.",
   },
   {
-    year: "Jun 2026 – Ongoing",
+    year: "Jun 2026",
     category: "Project",
-    title: "FitMe — Web Application",
-    detail: "Designing an app that helps organize food choices and portion information.",
+    title: "Kaabil AI",
+    detail: "Collaborative academic research project on campus placement preparation. Worked on frontend development and integration.",
+  },
+  {
+    year: "Oct 2026",
+    category: "Project",
+    title: "NUTRIFY",
+    detail: "Nutrition web application for food discovery, assessment and a daily food diary, with a food-clustering module.",
+  },
+  {
+    year: "Nov 2026",
+    category: "Project",
+    title: "Memora AI",
+    detail: "Intelligent journaling platform with emotion detection and semantic memory search.",
   },
 ];
 
@@ -168,24 +180,75 @@ export type Project = {
   index: string;
   title: string;
   subtitle: string;
-  date: string;
-  role: string;
+  date?: string;
+  role?: string;
+  contribution?: string[];
+  collaborative?: boolean;
   type: string;
   summary: string;
   tech: string[];
-  overview: string;
-  problem: string;
-  approach: string[];
-  features: string[];
+  overview?: string;
+  problem?: string;
+  approach?: string[];
+  features?: string[];
   challenges?: string;
-  learned: string[];
-  result: string;
+  learned?: string[];
+  result?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "promptshield",
+    slug: "memora-ai",
     index: "01",
+    title: "Memora AI",
+    subtitle: "AI-Powered Intelligent Journaling",
+    date: "November 2026",
+    role: "Full Stack Developer",
+    type: "Web application",
+    summary: "An intelligent journaling platform for documenting experiences, understanding emotional patterns and retrieving relevant memories through semantic search.",
+    tech: ["React.js", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS", "Python", "FastAPI", "Supabase", "PostgreSQL", "Gemini API", "Hugging Face", "Sentence Transformers"],
+    overview: "Memora AI combines modern web development, natural language processing and generative AI to provide a personalized journaling experience.",
+    contribution: ["Developed the frontend and backend application.", "Integrated AI models and APIs into the journaling workflow.", "Implemented journal management and semantic search functionality.", "Integrated authentication and database services.", "Designed a responsive and user-friendly interface."],
+    features: ["Personal journal creation and management", "AI-powered emotion detection", "Semantic memory search", "Vector embeddings using all-MiniLM-L6-v2", "Personalized AI-generated reflections", "Context-aware AI responses", "Secure user authentication", "User-specific data access and privacy"],
+  },
+  {
+    slug: "nutrify",
+    index: "02",
+    title: "NUTRIFY",
+    subtitle: "Nutrition & Food Intelligence",
+    date: "October 2026",
+    role: "Machine Learning Developer",
+    type: "Web application",
+    summary: "A web application for discovering foods, keeping a daily food diary and reviewing nutrition for chosen portions.",
+    tech: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase", "Python", "scikit-learn", "FastAPI"],
+    overview:
+      "NUTRIFY brings food discovery, a daily food diary and a personal assessment together in one place. It does not provide medical advice.",
+    features: [
+      "K-Means exploration of similarity between food nutrient profiles (separate Python module)",
+      "Food search with cuisine, category, diet and meal filters",
+      "Food diary with portions logged by meal and daily nutrition totals",
+      "Personal assessment covering goals, routine, measurements and food preferences",
+      "Account registration, login and password recovery",
+    ],
+  },
+  {
+    slug: "kaabil-ai",
+    index: "03",
+    title: "Kaabil AI",
+    subtitle: "Intelligent Campus Placement Preparation Platform",
+    date: "June 2026",
+    role: "Frontend Developer & Integration",
+    type: "Collaborative academic research project",
+    collaborative: true,
+    summary: "A collaborative academic research project that helps students prepare for recruitment assessments through domain-specific practice, AI-assisted question generation and performance analysis.",
+    tech: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs", "Vite"],
+    overview: "Kaabil AI is a team project focused on intelligent campus placement preparation. The features listed here describe the platform as a whole; my own part is listed under My role.",
+    contribution: ["Frontend development and user interface integration.", "Integration of frontend components with backend APIs.", "Integration of AI-powered features into the user interface.", "Responsive interface development.", "Collaboration with team members for application module integration."],
+    features: ["Domain-specific placement preparation", "Aptitude and technical assessments", "AI-assisted question generation", "Performance analysis and progress tracking", "Personalized preparation assistance"],
+  },
+  {
+    slug: "promptshield",
+    index: "04",
     title: "PromptShield",
     subtitle: "AI Prompt-Safety Tool",
     date: "March 2026",
@@ -220,7 +283,7 @@ export const projects: Project[] = [
   },
   {
     slug: "assam-tea",
-    index: "02",
+    index: "05",
     title: "Assam Tea",
     subtitle: "Ritual Commerce",
     date: "February 2026",
@@ -253,37 +316,6 @@ export const projects: Project[] = [
     ],
     result: "A complete front-to-back web experience combining interaction design with a working backend integration.",
   },
-  {
-    slug: "fitme",
-    index: "03",
-    title: "FitMe",
-    subtitle: "Web Application",
-    date: "June 2026 – Ongoing",
-    role: "Developer & UI Designer",
-    type: "Product in progress",
-    summary:
-      "An application that helps people organize food choices and portion information, with the emphasis on usability and clear presentation.",
-    tech: ["React", "JavaScript", "HTML", "CSS", "Supabase"],
-    overview:
-      "FitMe is an ongoing project focused on a small everyday problem: keeping food choices and portion information organized in a way that's actually readable.",
-    problem:
-      "Information about food and portions is usually either too dense to scan or too vague to be useful.",
-    approach: [
-      "Started from the interface — what a person needs to see first, and what can wait.",
-      "Designing the data model in Supabase around that reading order.",
-      "Building the UI in React with a small, consistent component set.",
-    ],
-    features: [
-      "Organized food and portion information",
-      "Clear, scannable information hierarchy",
-      "Responsive interface",
-    ],
-    learned: [
-      "Designing before building saves rework, especially on information-heavy screens.",
-      "Working with Supabase as a backend for a React application.",
-    ],
-    result: "In active development. The interface and data structure are being refined as the project progresses.",
-  },
 ];
 
 export const analyticsFlow = ["Data", "Clean", "Analyze", "Visualize", "Insight"];
@@ -291,17 +323,15 @@ export const analyticsFlow = ["Data", "Clean", "Analyze", "Visualize", "Insight"
 export const analyticsTech = ["Python", "Pandas", "NumPy", "SQL", "Excel", "Power BI", "Data Visualization"];
 
 export const skillGroups: { label: string; items: string[] }[] = [
-  { label: "Programming", items: ["C", "C++", "Java", "Python", "JavaScript", "SQL"] },
+  { label: "Programming Languages", items: ["Python", "JavaScript", "TypeScript", "SQL"] },
   { label: "Frontend", items: ["HTML5", "CSS3", "React.js", "Tailwind CSS", "Responsive Web Design"] },
-  { label: "Backend & APIs", items: ["Flask", "FastAPI", "Node.js", "REST APIs"] },
-  { label: "Data Analytics", items: ["Pandas", "NumPy", "Excel", "Power BI", "Data Visualization"] },
-  { label: "Databases", items: ["SQL", "SQLite", "Supabase", "DBMS"] },
-  { label: "Tools & Cloud", items: ["Git", "GitHub", "VS Code", "Android Studio", "AWS"] },
-  {
-    label: "Concepts",
-    items: ["OOP", "DBMS", "Data Structures & Algorithms", "Component-Based Development", "State Management"],
-  },
-  { label: "Design", items: ["UI Design", "UI/UX", "Figma"] },
+  { label: "Backend / APIs", items: ["Flask", "FastAPI", "Node.js", "Express.js", "REST APIs"] },
+  { label: "AI & Machine Learning", items: ["Scikit-learn", "NLP", "Hugging Face", "Sentence Transformers", "Gemini API", "LangChain", "LangGraph", "RAG", "Vector Embeddings"] },
+  { label: "Data Analytics", items: ["Pandas", "NumPy", "Microsoft Excel", "Power BI", "Data Visualization"] },
+  { label: "Databases", items: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "Supabase"] },
+  { label: "Tools & Cloud", items: ["Git", "GitHub", "VS Code", "Android Studio", "Vite", "AWS"] },
+  { label: "Design", items: ["UI/UX Design", "Figma"] },
+  { label: "Core Concepts", items: ["OOP", "DBMS", "Data Structures & Algorithms", "Component-Based Development", "State Management"] },
 ];
 
 export type Certification = {

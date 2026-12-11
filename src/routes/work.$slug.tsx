@@ -55,7 +55,8 @@ function CaseStudy() {
         </Link>
 
         <p className="font-mono-meta mt-10 text-[0.62rem] text-primary">
-          {project.index} / {project.type} · {project.date}
+          {project.index} / {project.type}
+          {project.date ? ` · ${project.date}` : ""}
         </p>
         <h1 className="font-display mt-4 text-4xl leading-[1.05] tracking-tight sm:text-6xl">
           {project.title}
@@ -64,62 +65,72 @@ function CaseStudy() {
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/85">{project.summary}</p>
 
         <div className="mt-16">
-          <Block number="01" label="Overview">
-            {project.overview}
-          </Block>
-          <Block number="02" label="Problem">
-            {project.problem}
-          </Block>
-          <Block number="03" label="Approach">
-            <ul className="space-y-3">
-              {project.approach.map((a) => (
-                <li key={a} className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </Block>
-          <Block number="04" label="My role">
-            {project.role}
-          </Block>
-          <Block number="05" label="Technology">
-            <ul className="flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-border px-3 py-1 font-mono-meta text-[0.56rem] text-muted-foreground">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </Block>
-          <Block number="06" label="Key features">
-            <ul className="space-y-3">
-              {project.features.map((f) => (
-                <li key={f} className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </Block>
-          {project.challenges ? (
-            <Block number="07" label="Challenges">
-              {project.challenges}
-            </Block>
-          ) : null}
-          <Block number={project.challenges ? "08" : "07"} label="What I learned">
-            <ul className="space-y-3">
-              {project.learned.map((l) => (
-                <li key={l} className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
-                  {l}
-                </li>
-              ))}
-            </ul>
-          </Block>
-          <Block number={project.challenges ? "09" : "08"} label="Result">
-            {project.result}
-          </Block>
+          {[
+            ["Overview", project.overview],
+            ["Problem", project.problem],
+            ["Approach", project.approach?.length ? (
+              <ul className="space-y-3">
+                {project.approach.map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            ) : null],
+            ["My role", project.role ? (
+              <>
+                <p>{project.role}</p>
+                {project.contribution ? (
+                  <ul className="mt-4 space-y-3">
+                    {project.contribution.map((x) => (
+                      <li key={x} className="flex gap-3">
+                        <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            ) : null],
+            [project.collaborative ? "Frontend technology" : "Technology", project.tech.length ? (
+              <ul className="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <li key={t} className="rounded-full border border-border px-3 py-1 font-mono-meta text-[0.56rem] text-muted-foreground">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            ) : null],
+            [project.collaborative ? "Project features" : "Key features", project.features?.length ? (
+              <ul className="space-y-3">
+                {project.features.map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            ) : null],
+            ["Challenges", project.challenges],
+            ["What I learned", project.learned?.length ? (
+              <ul className="space-y-3">
+                {project.learned.map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-primary" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            ) : null],
+            ["Result", project.result],
+          ]
+            .filter(([, content]) => content)
+            .map(([label, content], i) => (
+              <Block key={label as string} number={String(i + 1).padStart(2, "0")} label={label as string}>
+                {content}
+              </Block>
+            ))}
         </div>
 
         <Link
